@@ -1,0 +1,280 @@
+{
+  "model_name": "LinearSVC (class_weight='balanced', C=0.5)",
+  "calibrated": false,
+  "confidence_percentage_enabled": false,
+  "trained_at_utc": "2026-12-23T12:24:02.427662+00:00",
+  "dataset": {
+    "name": "EMSCAD (Employment Scam Aegean Dataset)",
+    "file": "backend/dataset/fake_job_postings.csv",
+    "source_attribution": "Laboratory of Information & Communication Systems Security, University of the Aegean",
+    "raw_rows": 17880,
+    "raw_fraudulent_count": 866,
+    "duplicates_removed": 1963,
+    "clean_rows": 15917,
+    "clean_genuine_count": 15194,
+    "clean_fraudulent_count": 723,
+    "fraud_rate_percent": 4.54,
+    "train_rows": 12733,
+    "test_rows": 3184,
+    "test_genuine_count": 3039,
+    "test_fraudulent_count": 145
+  },
+  "features": {
+    "tfidf_fields": [
+      "title",
+      "company_profile",
+      "description",
+      "requirements"
+    ],
+    "binary_flags": [
+      "salary_available",
+      "profile_available"
+    ],
+    "categorical_fields": [
+      "employment_type",
+      "required_experience"
+    ]
+  },
+  "decision_score_distribution": {
+    "min": -2.4919,
+    "p05": -2.0241,
+    "median": -1.4131,
+    "p95": -0.2923,
+    "max": 1.6063
+  },
+  "svm_metrics": {
+    "accuracy": 0.9871,
+    "fraud_precision": 0.9194,
+    "fraud_recall": 0.7862,
+    "fraud_f1": 0.8476,
+    "confusion_matrix": {
+      "labels": [
+        "Genuine Job (0)",
+        "Suspicious Job (1)"
+      ],
+      "matrix": [
+        [
+          3029,
+          10
+        ],
+        [
+          31,
+          114
+        ]
+      ],
+      "tn": 3029,
+      "fp": 10,
+      "fn": 31,
+      "tp": 114
+    }
+  },
+  "baselines": {
+    "majority_dummy": {
+      "label": "DummyClassifier (most_frequent)",
+      "accuracy": 0.9545,
+      "fraud_precision": 0.0,
+      "fraud_recall": 0.0,
+      "fraud_f1": 0.0,
+      "confusion_matrix": {
+        "labels": [
+          "Genuine Job (0)",
+          "Suspicious Job (1)"
+        ],
+        "matrix": [
+          [
+            3039,
+            0
+          ],
+          [
+            145,
+            0
+          ]
+        ],
+        "tn": 3039,
+        "fp": 0,
+        "fn": 145,
+        "tp": 0
+      }
+    },
+    "stratified_dummy": {
+      "label": "DummyClassifier (stratified)",
+      "accuracy": 0.9089,
+      "fraud_precision": 0.0323,
+      "fraud_recall": 0.0345,
+      "fraud_f1": 0.0333,
+      "confusion_matrix": {
+        "labels": [
+          "Genuine Job (0)",
+          "Suspicious Job (1)"
+        ],
+        "matrix": [
+          [
+            2889,
+            150
+          ],
+          [
+            140,
+            5
+          ]
+        ],
+        "tn": 2889,
+        "fp": 150,
+        "fn": 140,
+        "tp": 5
+      }
+    },
+    "logistic_regression": {
+      "label": "LogisticRegression (balanced, reference)",
+      "accuracy": 0.9736,
+      "fraud_precision": 0.6631,
+      "fraud_recall": 0.8552,
+      "fraud_f1": 0.747,
+      "confusion_matrix": {
+        "labels": [
+          "Genuine Job (0)",
+          "Suspicious Job (1)"
+        ],
+        "matrix": [
+          [
+            2976,
+            63
+          ],
+          [
+            21,
+            124
+          ]
+        ],
+        "tn": 2976,
+        "fp": 63,
+        "fn": 21,
+        "tp": 124
+      }
+    }
+  },
+  "top_features": {
+    "suspicious_indicators": [
+      {
+        "feature": "title: administrative",
+        "weight": 1.0427
+      },
+      {
+        "feature": "description: below link",
+        "weight": 1.0156
+      },
+      {
+        "feature": "description: using below",
+        "weight": 1.0091
+      },
+      {
+        "feature": "description: apply using",
+        "weight": 0.9583
+      },
+      {
+        "feature": "title: customer assistant",
+        "weight": 0.916
+      },
+      {
+        "feature": "description: link",
+        "weight": 0.8896
+      },
+      {
+        "feature": "requirements: bottom line",
+        "weight": 0.8498
+      },
+      {
+        "feature": "title: position",
+        "weight": 0.8231
+      },
+      {
+        "feature": "title: data entry",
+        "weight": 0.804
+      },
+      {
+        "feature": "title: vacancies",
+        "weight": 0.7637
+      },
+      {
+        "feature": "title: assistant accountant",
+        "weight": 0.7537
+      },
+      {
+        "feature": "profile: accion",
+        "weight": 0.7528
+      },
+      {
+        "feature": "requirements: bottom",
+        "weight": 0.7307
+      },
+      {
+        "feature": "title: forward",
+        "weight": 0.7148
+      },
+      {
+        "feature": "title: hospital",
+        "weight": 0.7105
+      }
+    ],
+    "genuine_indicators": [
+      {
+        "feature": "flag: profile_available",
+        "weight": -0.5848
+      },
+      {
+        "feature": "description: is looking",
+        "weight": -0.5212
+      },
+      {
+        "feature": "requirements: english",
+        "weight": -0.4742
+      },
+      {
+        "feature": "description: new",
+        "weight": -0.4699
+      },
+      {
+        "feature": "requirements: to",
+        "weight": -0.469
+      },
+      {
+        "feature": "requirements: reliable",
+        "weight": -0.4687
+      },
+      {
+        "feature": "description: an",
+        "weight": -0.467
+      },
+      {
+        "feature": "requirements: basic",
+        "weight": -0.462
+      },
+      {
+        "feature": "description: web",
+        "weight": -0.4274
+      },
+      {
+        "feature": "description: our",
+        "weight": -0.4218
+      },
+      {
+        "feature": "requirements: basic computer",
+        "weight": -0.4198
+      },
+      {
+        "feature": "title: architect",
+        "weight": -0.4179
+      },
+      {
+        "feature": "requirements: own",
+        "weight": -0.4103
+      },
+      {
+        "feature": "title: hiring",
+        "weight": -0.406
+      },
+      {
+        "feature": "description: contractor",
+        "weight": -0.4047
+      }
+    ]
+  }
+}
